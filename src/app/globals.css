@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* 플로팅 이모지 애니메이션 */
+@keyframes float1 { 0%{transform:translateY(0);} 50%{transform:translateY(-20px);} 100%{transform:translateY(0);} }
+@keyframes float2 { 0%{transform:translateY(0);} 50%{transform:translateY(-30px);} 100%{transform:translateY(0);} }
+@keyframes float3 { 0%{transform:translateY(0);} 50%{transform:translateY(-15px);} 100%{transform:translateY(0);} }
+@keyframes float4 { 0%{transform:translateY(0);} 50%{transform:translateY(-25px);} 100%{transform:translateY(0);} }
+@keyframes float5 { 0%{transform:translateY(0);} 50%{transform:translateY(-10px);} 100%{transform:translateY(0);} }
+.animate-float1 { animation: float1 4s ease-in-out infinite; }
+.animate-float2 { animation: float2 5s ease-in-out infinite; }
+.animate-float3 { animation: float3 3.5s ease-in-out infinite; }
+.animate-float4 { animation: float4 6s ease-in-out infinite; }
+.animate-float5 { animation: float5 4.5s ease-in-out infinite; }
+
+/* wiggle 효과 */
+@keyframes wiggle { 0%,100%{transform:rotate(-5deg);} 50%{transform:rotate(5deg);} }
+@keyframes wiggle2 { 0%,100%{transform:rotate(3deg);} 50%{transform:rotate(-3deg);} }
+@keyframes wiggle3 { 0%,100%{transform:scale(1);} 50%{transform:scale(1.15);} }
+@keyframes wiggle4 { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);} }
+.animate-wiggle { animation: wiggle 1.2s infinite; }
+.animate-wiggle2 { animation: wiggle2 1.5s infinite; }
+.animate-wiggle3 { animation: wiggle3 1.3s infinite; }
+.animate-wiggle4 { animation: wiggle4 1.7s infinite; }
+
+/* 네온 효과(선택적) */
+.neon-text {
+  text-shadow:
+    0 0 8px #fff,
+    0 0 16px #ff69b4,
+    0 0 32px #ff69b4;
+}
+
+/* 러블리한 폰트(예시: Nanum Pen Script) 적용시 */
+@import url('https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap');
+.font-nanum-pen {
+  font-family: 'Nanum Pen Script', cursive;
+}
